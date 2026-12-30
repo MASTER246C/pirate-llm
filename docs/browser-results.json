@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "checks": [
+    "desktop offline state and layout",
+    "keyboard newline and honest offline send",
+    "preferences opt-in and storage erasure",
+    "untrusted saved text is inert and export works",
+    "mobile no overflow, navigation and preferences"
+  ],
+  "page_errors": [],
+  "external_requests": [],
+  "model": "none",
+  "screenshots": [
+    "desktop.png",
+    "mobile.png"
+  ]
+}

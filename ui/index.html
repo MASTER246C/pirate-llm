@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112b2c">
+  <meta name="description" content="The Quarterdeck — a local pirate companion, imagined aboard a Caribbean sloop in 1720.">
+  <title>The Quarterdeck · Anno 1720</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <aside class="logbook" id="logbook" aria-label="Ship's log">
+    <a class="brand" href="/" aria-label="The Quarterdeck home"><img src="/mark.svg" alt="" width="42" height="42"><span>THE<br>QUARTERDECK<small>A COMPANION OF THE SEA</small></span></a>
+    <button class="new-log" id="new-log"><span aria-hidden="true">+</span> Open a fresh log</button>
+    <div class="sidebar-label">THE SHIP’S COMPANY <span>01</span></div>
+    <div class="captain-card"><span class="avatar" aria-hidden="true"><svg viewBox="0 0 28 34" width="28" height="34" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m3 12 6-2 5-5 5 5 6 2-3 4H6Zm6 6v5c0 5 10 5 10 0v-5m-10 4 3 3h4l3-3m-5-3v2m-5 8-4 3m14-3 4 3"/></svg></span><div>The Captain<small>Your pirate companion</small></div><span class="tiny-seal">1720</span></div>
+    <div class="sidebar-label log-label">THE PRESENT VOYAGE</div>
+    <button class="voyage active" id="current-voyage"><span aria-hidden="true">⌁</span><span id="voyage-title">An unwritten adventure<small id="voyage-detail">A fresh page awaits</small></span></button>
+    <div class="sidebar-etching" aria-hidden="true"><img src="/ship.svg" alt=""><span>NO KING BUT THE SEA</span></div>
+    <div class="sidebar-bottom"><span class="signal" id="side-signal"></span><span id="side-status">Taking our bearings…</span><button id="settings-open" title="Open preferences" aria-label="Open preferences">⚙</button></div>
+  </aside>
+  <main>
+    <header class="topbar"><button class="menu" id="menu" aria-label="Toggle ship's log" aria-expanded="false">☰</button><div class="breadcrumb">THE CARIBBEAN <span>/</span> <strong>ANNO 1720</strong></div><div class="top-actions"><span class="private-badge"><span aria-hidden="true">◇</span> Local & private</span><button id="export" title="Download this conversation">Save log <span aria-hidden="true">↓</span></button></div></header>
+    <section class="deck" id="deck" aria-label="Conversation with the Captain">
+      <div class="welcome" id="welcome">
+        <div class="eyebrow"><span></span> ABOARD THE SLOOP <span></span></div>
+        <h1>Fair winds.<br><em>What brings ye aboard?</em></h1>
+        <p class="intro">A sharp tongue, a weather eye, and a tale or two.<br>Pull up a barrel. The Captain’s listening.</p>
+        <div class="chart"><img src="/chart.svg" alt="An imagined nautical chart of the Bahama Islands, decorated with a compass rose and a sailing route."><span class="chart-caption">A CHART OF OUR WATERS <i>·</i> THE BAHAMA ISLANDS</span></div>
+        <div class="starters" aria-label="Conversation starters"><button data-prompt="Captain, tell me a tale of a voyage gone awry."><span class="starter-symbol" aria-hidden="true">✧</span><strong>A sailor’s tale</strong><small>Something worth the telling <span>↗</span></small></button><button data-prompt="How does a crew find its latitude at sea in the year 1720?"><span class="starter-symbol" aria-hidden="true">☼</span><strong>Find our bearings</strong><small>The art of a sea voyage <span>↗</span></small></button><button data-prompt="The crew says our prize is cursed. What say you, Captain?"><span class="starter-symbol" aria-hidden="true">⚑</span><strong>Speak your mind</strong><small>A word with the Captain <span>↗</span></small></button></div>
+      </div>
+      <div class="messages" id="messages" role="log" aria-label="Conversation" aria-live="polite"></div>
+    </section>
+    <div class="composer-area"><div class="notice" id="notice" role="status" aria-live="polite"></div><form id="composer"><label for="prompt" class="sr-only">Your message to the Captain</label><textarea id="prompt" placeholder="A word with the Captain…" rows="1" maxlength="24000" required></textarea><div class="composer-controls"><span class="quill" aria-hidden="true">✎</span><span class="input-hint">ENTER TO SEND <i>·</i> SHIFT + ENTER FOR A NEW LINE</span><button id="stop" type="button" hidden>Stop</button><button class="send" id="send" type="submit" aria-label="Send message"><span aria-hidden="true">↑</span></button></div></form><div class="below-composer"><span id="model-label">PIRATE · LOCAL MODEL</span><span>A fictional sailor of 1720. His word is no guarantee of truth.</span><button id="settings-footer">Ship’s particulars <span aria-hidden="true">↗</span></button></div></div>
+  </main>
+  <dialog id="settings"><form method="dialog"><header><div><span class="eyebrow">THE SHIP’S PARTICULARS</span><h2>A few adjustments.</h2></div><button aria-label="Close preferences" class="close">×</button></header><p>The Captain runs on your machine. No hosted service, account or outside API is required.</p><label for="temperature">Temperament <output id="temperature-value">0.8</output></label><input type="range" id="temperature" min="0" max="1.5" value="0.8" step="0.1"><div class="range-labels"><span>Steady as she goes</span><span>A little more rum</span></div><label for="tokens">Length of reply</label><select id="tokens"><option value="128">A few words · 128 tokens</option><option value="256" selected>A proper answer · 256 tokens</option><option value="512">A longer tale · 512 tokens</option></select><label class="check"><input type="checkbox" id="remember"> Keep this voyage in this browser</label><small>Off by default. Turning it off erases the saved copy. Save log downloads a text copy.</small><div class="connection"><span class="signal" id="dialog-signal"></span><span id="connection-detail">Checking the local runner…</span><button type="button" id="retry">Check again</button></div><button class="settings-done">Back to the quarterdeck</button></form></dialog>
+  <div class="scrim" id="scrim" hidden></div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Application source only. Private project files stay outside this repository.
+/runner/target/
+/models/
+*.pt
+*.pkl
+*.npz
+*.safetensors
+*.bin
+.env*
+*.key
+*.pem
+__pycache__/
+*.pyc
+*.log
+/node_modules/
