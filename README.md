@@ -10,6 +10,9 @@ Rust/Candle inference server. No account, hosted API, CDN, analytics or remote f
 
 **Application status:** a locked Linux release build, 27 automated checks and
 five real browser workflow groups passed. See the [verification record](docs/VERIFICATION.md).
+The published source archive was also retrieved anonymously, checked against
+all 26 file pins, built from scratch with the locked dependencies, and passed
+all 11 HTTP checks.
 The clean Pirate model is still in development. **No model weights or training
 data are included.** The app opens in an explicit no-model state until you
 supply an authorized compatible checkpoint.
@@ -46,8 +49,9 @@ interleaved RoPE, ReLU squared, tied embeddings and logit softcap.
 `scripts/export_checkpoint.py` converts a trusted local Pirate trainer checkpoint
 with PyTorch's restricted `weights_only=True` loader and safetensors. It needs
 PyTorch and safetensors, and writes to a fresh folder with an artifact manifest.
-The exporter does not establish permission to distribute a checkpoint, and the
-PyTorch export path has not yet been exercised in this application's verification.
+The actual trainer-to-safetensors export path passed with a tiny program-generated
+CPU checkpoint: every exported tensor matched exactly. This verifies the converter,
+and does not establish model quality or permission to distribute a checkpoint.
 
 ## The conversation
 

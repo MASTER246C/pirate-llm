@@ -16,6 +16,9 @@ corpus, account, external API or personal browser profile was used.
 | Browser workflow groups | 5 passed |
 | Browser page errors | 0 |
 | External requests during browser test | 0 |
+| Anonymous published-archive file checks | 26 passed |
+| Fresh build from that archive and HTTP suite | Passed; 11 HTTP checks |
+| Actual trainer checkpoint to safetensors | Tensor-exact, tiny CPU fixture |
 
 The numerical suite uses tiny program-generated fixture weights and an
 independent NumPy implementation. It checks full, incremental and chunked
@@ -37,6 +40,22 @@ Final screenshots:
 The dependency inventory is [dependencies.json](dependencies.json). All 192
 resolved package records had a declared license and expected registry source.
 The application's MIT license does not replace upstream dependency licenses.
+
+The public source archive at commit
+`0b9d5ced66e0f69e40de700ab2e52b6bcfdff764` was fetched without credentials.
+All 26 files (722,538 uncompressed bytes) matched both Git blob SHA-1 identities
+and independent SHA-256 pins. A fresh Linux build with the unchanged lockfile
+and all 11 HTTP checks passed. The archive SHA-256 was
+`90167555ed4e5f3317cdbb8517f2c04b21c122ce6f9e5ef34c52b5ebdb1d9cde`.
+This documentation update leaves the tested application source unchanged.
+
+The checked-in exporter was also exercised against an actual checkpoint from
+a tiny, program-fixture CPU trainer run using PyTorch 2.6.0+cpu and safetensors
+0.5.3. Configuration, tokenizer and output manifest were checked, every tensor
+matched exactly, and an existing output directory was preserved. Separately,
+two Gloo workers stopped at iteration 10 and resumed to 30, matching the raw
+and EMA weights of an uninterrupted run exactly (maximum difference 0.0).
+These checks concern program fixtures, not trained Pirate-model quality.
 
 To reproduce, follow the build and test commands in the [README](../README.md).
 The pinned Python verification dependencies are separate from normal runtime.
