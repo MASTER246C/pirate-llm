@@ -10,7 +10,7 @@ Rust/Candle inference server. No account, hosted API, CDN, analytics or remote f
 
 **Application status:** a locked Linux release build, 27 automated checks and
 five real browser workflow groups passed. See the [verification record](docs/VERIFICATION.md).
-The published source archive was also retrieved anonymously, checked against
+The initial published source archive was also retrieved anonymously, checked against
 all 26 file pins, built from scratch with the locked dependencies, and passed
 all 11 HTTP checks.
 The clean Pirate model is still in development. **No model weights or training
@@ -28,8 +28,19 @@ cargo build --release --locked --manifest-path runner/Cargo.toml --jobs 2
 ./runner/target/release/quarterdeck
 ```
 
-On Windows the executable would be `runner/target/release/quarterdeck.exe`;
-Windows and macOS builds have not yet been verified.
+On Windows the executable is `runner/target/release/quarterdeck.exe`. The native
+x64 release build and seven Rust tests passed, but Windows HTTP acceptance is
+still incomplete after one bundled-asset request timed out. macOS is unverified.
+See the [verification record](docs/VERIFICATION.md) for the exact scope.
+The Windows build used the installed x64 MSVC tools, one build worker and one
+code-generation unit. In a PowerShell session with Rust and MSVC available:
+
+```powershell
+$env:CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1"
+cargo build --release --locked --manifest-path runner/Cargo.toml --jobs 1
+.\runner\target\release\quarterdeck.exe
+```
+
 Open **http://127.0.0.1:11435**. Without `--model-dir`, the complete interface
 opens in its honest offline state. Press Ctrl+C to close the server.
 
@@ -100,13 +111,21 @@ Do not assume that an 8192-token KV cache fits a 2 GiB memory budget.
 
 ```sh
 cargo test --locked --manifest-path runner/Cargo.toml --jobs 2
-python3 -B scripts/http_smoke.py ./runner/target/release/quarterdeck
+python3 -B scripts/http_smoke.py ./runner/target/release/quarterdeck --artifacts http-output
 python3 -m pip install -r scripts/requirements-verify.txt
 python3 -B scripts/verify_runner.py ./runner/target/release/quarterdeck
 ```
 
 The HTTP smoke suite starts one no-model loopback server, checks static assets,
 security boundaries, invalid input and the honest offline state, then stops it.
+Use a fresh `http-output` folder; retain earlier failure logs before another run.
+It records each request's path, status and timing, along with the server log.
+All six asset bodies must match the source files exactly. The client connects
+directly to loopback, closes successful and error responses, and drains child
+output to a file. Request and startup deadlines remain three and ten seconds.
+The revised harness passed all 11 checks and 16 timed requests on Linux without
+resource warnings. Its Windows regression is still pending.
+
 The numerical/generation suite creates tiny synthetic fixture weights in a
 temporary folder. They are verification fixtures, never production training data
 or a claimed Pirate model. Full, incremental and chunked Candle logits must
